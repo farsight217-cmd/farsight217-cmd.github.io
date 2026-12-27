@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spells &amp; Ruins</title>
+<meta name="description" content="Spells &amp; Ruins, a magic add-on for Minecraft Bedrock by farsight321.">
+<style>
+@font-face{font-family:"Jersey 15";font-display:swap;src:url(jersey15.woff2) format("woff2")}
+@font-face{font-family:"Nunito Sans";font-weight:400 700;font-display:swap;src:url(nunitosans.woff2) format("woff2")}
+:root{color-scheme:light;
+  --sand:#ecdca6;--sand-line:#bda868;--sky:#8fb4ef;--night:#17132a;--ink:#1d1633;--pale:#efe9fb;--pale-soft:#c3b8dd;
+  --fire:#ff9c4a;--frost:#9fdcff;--storm:#ffe06a;--life:#a5ec6c;--arcane:#c9a0ff;
+  --big:"Jersey 15","Nunito Sans",sans-serif;--text:"Nunito Sans",system-ui,sans-serif;--side:max(5vw,20px)}
+*{box-sizing:border-box;min-width:0}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--sand);color:var(--ink);font:18px/1.55 var(--text)}
+h1,h2,h3{font:400 1em/1 var(--big);margin:0;overflow-wrap:break-word}
+h2{font-size:clamp(46px,6vw,80px);line-height:.92}
+h3{font-size:36px}
+p,figure{margin:0}
+img,video{display:block;width:100%;height:auto}
+section{padding:clamp(56px,8vw,112px) var(--side)}
+.w{max-width:1240px;margin:auto}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+
+header{position:relative;height:min(92vh,780px);background:url(hero.jpg) 50% 100%/cover}
+header .w{padding:clamp(28px,11vh,110px) 0 0}
+header>div{padding:0 var(--side)}
+h1{font-size:clamp(84px,13vw,176px);line-height:.76}
+h1 span{display:block}
+header p{font-size:21px;line-height:1.4;max-width:25ch;margin-top:26px;font-weight:600}
+
+.intro .w{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:32px 7vw;align-items:end}
+.intro p{font-size:clamp(23px,2.5vw,32px);line-height:1.36;text-wrap:pretty}
+.intro p+p{margin-top:.8em}
+.intro img{aspect-ratio:4/5;object-fit:cover;object-position:51% 50%}
+figcaption{font-size:16px;line-height:1.45;margin-top:10px}
+
+.night{background:var(--night);color:var(--pale);color-scheme:dark}
+.clips{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:56px 28px;margin-top:40px}
+.clips figcaption p{color:var(--pale-soft);font-size:17px;max-width:44ch;margin-top:4px}
+.c1{grid-column:1/-1;position:relative}
+.c2{grid-column:1/8}.c3{grid-column:8/-1;align-self:end}
+.c4{grid-column:1/6}.c5{grid-column:6/-1}
+.c1 h3{font-size:clamp(40px,5vw,64px)}
+.list{margin-top:clamp(64px,8vw,110px)}
+.list p{font:400 clamp(25px,2.7vw,35px)/1.12 var(--big);padding:13px 0;text-wrap:pretty}
+.list b{font-weight:400;margin-right:.35em}
+.fire b{color:var(--fire)}.frost b{color:var(--frost)}.storm b{color:var(--storm)}.life b{color:var(--life)}.arcane b{color:var(--arcane)}
+.bar{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px 5vw;align-items:center;margin-top:clamp(56px,7vw,96px)}
+.bar p+p,.bar h3+p{margin-top:12px}.bar p{color:var(--pale-soft)}
+
+.play .w{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:40px 6vw}
+.how{position:sticky;top:48px;align-self:start}
+.how p{margin-top:18px}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 20px}
+.pics figure{grid-column:1/-1}.pics figure:nth-child(2),.pics figure:nth-child(3){grid-column:auto}
+
+.sky{background:var(--sky)}
+.sky h2{max-width:18ch}
+.sky .lead{font-size:20px;max-width:46ch;margin-top:16px}
+.bosses{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:64px 0;margin-top:24px;align-items:end}
+.pair{position:relative}
+.pair .who{position:absolute;bottom:-4%;width:auto;height:62%;right:2%}
+.bosses figcaption{margin-top:22px}
+.bosses figcaption p{font-size:17px;max-width:36ch}
+.b1{grid-column:7/-1;margin-top:-150px}.b2{grid-column:1/7}.b3{grid-column:7/-1}
+.b4{grid-column:2/6}.b5{grid-column:7/-1}.b6{grid-column:1/7}.b7{grid-column:7/-1}
+.b2 .who,.b4 .who,.b6 .who{right:auto;left:0}
+.b3 .who{height:70%}.b7 .who{height:88%;bottom:-14%}.b4 .who{left:-22%;height:56%}
+.bosses .b2 figcaption,.bosses .b6 figcaption{padding-left:8%}
+
+.city{padding:0;background:#1c0608;color:var(--pale);position:relative}
+.city .w{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:end;max-width:1400px}
+.city .street{height:clamp(340px,52vw,700px);object-fit:cover;object-position:50% 40%}
+.city div div{padding:0 var(--side) 48px 0;margin-left:-14%;position:relative}
+.city .flame{width:min(100%,400px)}
+.city h3{font-size:clamp(40px,5vw,64px);margin:20px 0 6px 14%}.city p{margin-left:14%;max-width:32ch}
+
+.vael .w{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,5fr);align-items:end;gap:0 3vw}
+.vael .tower{max-width:300px;justify-self:end}
+.vael .who{width:auto;height:380px;margin-left:-40px}
+.vael h2{margin-bottom:14px}.vael p{font-size:20px;max-width:34ch}
+
+.ruins{padding-top:0}
+.drift{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:44px 24px;margin-top:32px;align-items:center}
+.drift figcaption{font-size:17px;margin-top:8px}
+.drift b{font:400 28px/1 var(--big);display:block}
+.r1{grid-column:1/8}.r2{grid-column:9/-1}
+.r3{grid-column:1/6}.r4{grid-column:6/9;margin-top:90px}.r5{grid-column:9/-1}
+.r6{grid-column:2/7}.r7{grid-column:8/-1;margin-top:60px}
+.r8{grid-column:1/6}.r9{grid-column:6/-1;margin-top:40px}
+
+.facts .w{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:32px 6vw}
+dl{margin:0}
+dt{font-weight:700}
+dd{margin:0 0 20px;max-width:62ch}
+footer{padding:0 var(--side) 48px;font-size:15px}
+@media(max-width:800px){
+  header{height:auto;background:#85A9E6}
+  header::after{content:"";display:block;height:420px;margin-top:-34px;background:url(hero.jpg) 69% 0/cover}
+  header .w{padding-top:32px}header p{margin-top:18px;font-size:19px;max-width:none;padding-bottom:52px}
+  .intro .w,.bar,.play .w,.facts .w,.city .w{grid-template-columns:minmax(0,1fr)}
+  .intro img{aspect-ratio:4/3}.how{position:static}
+  .clips,.bosses{gap:44px 0}.clips figure,.bosses figure{grid-column:1/-1;margin-top:0}
+  .bosses .b4{grid-column:3/12}.bosses .b2 figcaption,.bosses .b6 figcaption{padding-left:0}
+  .bosses .b4 figcaption{margin-left:-22%}.sky .bosses{margin-top:48px}
+  .city div div{margin:-110px 0 0;padding:0 var(--side) 44px}.city .flame{width:250px}.city h3,.city p{margin-left:0}
+  .vael .w{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}.vael .w>div{grid-column:1/-1;margin-top:28px}.vael .who{height:240px;margin-left:-20px}
+  .drift{gap:36px 16px}.drift figure{margin-top:0}
+  .r1,.r6,.r9{grid-column:1/-1}.r2,.r4,.r7{grid-column:1/7}.r3,.r5,.r8{grid-column:7/-1}
+  .r2,.r3{align-self:end}
+}
+</style>
+</head>
+<body>
+<header><div><div class="w">
+  <h1><span>Spells</span><span>&amp; Ruins</span></h1>
+  <p>A magic add-on for Minecraft Bedrock, by farsight321</p>
+</div></div></header>
+
+<section class="intro"><div class="w">
+  <div>
+    <p>Mages used to run this world. Then a plague killed them off, about 200 years ago. Their buildings are still standing in an ordinary survival world, and whatever is left of the people still guards them.</p>
+    <p>There are 30 spells to learn, over 100 kinds of building to find, more than 80 new creatures and nine bosses. Nobody gives you quests. You pick a direction and see what you run into.</p>
+  </div>
+  <figure><img src="shot_robes_staff.jpg" width="1120" height="630" alt="A player in white and gold mage robes holding a golden staff"><figcaption>Mage robes and a staff, in the game</figcaption></figure>
+</div></section>
+
+<section class="night"><div class="w">
+  <h2>Spells</h2>
+  <div class="clips">
+  <figure class="c1">
+    <video src="meteor_storm.mp4" poster="meteor_storm.jpg" width="1280" height="720" muted loop playsinline preload="metadata" aria-label="Skyfall being cast in the game"></video>
+    <figcaption><h3>Skyfall</h3><p>The big fire spell. Twelve meteors come down wherever you're looking.</p></figcaption>
+  </figure>
+  <figure class="c2">
+    <video src="phoenix_burst.mp4" poster="phoenix_burst.jpg" width="1280" height="720" muted loop playsinline preload="metadata" aria-label="Phoenix Burst being cast in the game"></video>
+    <figcaption><h3>Phoenix Burst</h3><p>You go up in flames, everything near you gets thrown back, and you heal.</p></figcaption>
+  </figure>
+  <figure class="c3">
+    <video src="gravity_well.mp4" poster="gravity_well.jpg" width="1280" height="720" muted loop playsinline preload="metadata" aria-label="Collapsing Star being cast in the game"></video>
+    <figcaption><h3>Collapsing Star</h3><p>A dark star pulls the whole crowd into one spot, then blows up.</p></figcaption>
+  </figure>
+  <figure class="c4">
+    <video src="grove_spirits.mp4" poster="grove_spirits.jpg" width="1280" height="720" muted loop playsinline preload="metadata" aria-label="Grove Spirits being cast in the game"></video>
+    <figcaption><h3>Grove Spirits</h3><p>Life magic. Spirits go after the enemies around you.</p></figcaption>
+  </figure>
+  <figure class="c5">
+    <video src="frostbite_aura.mp4" poster="frostbite_aura.jpg" width="1280" height="720" muted loop playsinline preload="metadata" aria-label="The Long Winter being cast in the game"></video>
+    <figcaption><h3>The Long Winter</h3><p>A blizzard that follows you around. Normal enemies who stay in it freeze.</p></figcaption>
+  </figure>
+  </div>
+  <div class="list">
+    <p class="fire"><b>Fire</b> Fireball, Ember Dash, Flame Wall, Inferno Ring, Phoenix Burst, Skyfall</p>
+    <p class="frost"><b>Frost</b> Ice Spike Line, Frost Nova, Frozen Prison, Glacier Wall, Hail Barrage, The Long Winter</p>
+    <p class="storm"><b>Storm</b> Wind Gust, Storm Dash, The Howling Gyre, Static Field, Chain Lightning, Lightning Strike</p>
+    <p class="life"><b>Life</b> Healing Light, Spirit Wolves, Thorn Snare, Oakheart Strength, Regrowth, Grove Spirits</p>
+    <p class="arcane"><b>Arcane</b> Arcane Missiles, Arcane Shield, Arcane Orb, Void Fangs, Mana Drain, Collapsing Star</p>
+  </div>
+  <div class="bar">
+    <img src="shot_spell_hotbar.jpg" width="1280" height="720" loading="lazy" alt="The hotbar filled with spells, with Ice Spike Line picked">
+    <div><h3>Casting and fusions</h3>
+    <p>Your hotbar turns into your spells. Pick one and cast it.</p>
+    <p>Cast from two schools back to back and you can set off a fusion on top. There are eight: Sunspear, Steam Cloud, Shatter, Rejuvenating Rain, Lightning Step, Cauterize, Winter's Embrace and Starfall.</p></div>
+  </div>
+</div></section>
+
+<section class="play"><div class="w">
+  <div class="how">
+    <h2>How a world goes</h2>
+    <p>You start by a small cottage with a book on a lectern. Read it, pick a school of magic, and you can cast your first spell right there.</p>
+    <p>After that you go looking for ruins. Their chests have spell scrolls, robes, and compasses that point to bigger places. The more you cast, the more mana you get. Staffs, robes and crystals help too.</p>
+    <p>Each school keeps its strongest spell behind a boss. Once you're ready there's Vael's Spire: eight floors, and Archon Vael at the top.</p>
+  </div>
+  <div class="pics">
+    <figure><img src="shot_skyfall_caster.jpg" width="1600" height="900" loading="lazy" alt="Skyfall, through the eyes of the player casting it"><figcaption>Skyfall, through the eyes of the player casting it</figcaption></figure>
+    <figure><img src="shot_boss_kaelen.jpg" width="1280" height="720" loading="lazy" alt="A fight with Pyre Lord Kaelen"><figcaption>A fight with Pyre Lord Kaelen</figcaption></figure>
+    <figure><img src="shot_redrock_watchtower.jpg" width="1280" height="720" loading="lazy" alt="A Redrock Watchtower by a river"><figcaption>A Redrock Watchtower by a river</figcaption></figure>
+    <figure><img src="shot_frostward_citadel.jpg" width="1280" height="720" loading="lazy" alt="The Frostward Citadel"><figcaption>The Frostward Citadel</figcaption></figure>
+    <figure><img src="shot_kindled_city.jpg" width="1280" height="720" loading="lazy" alt="Inside the Kindled City"><figcaption>Inside the Kindled City</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="sky"><div class="w">
+  <h2>Nine bosses</h2>
+  <p class="lead">Every boss has its own building, attacks and reward.</p>
+  <div class="bosses">
+  <figure class="b1">
+    <div class="pair"><img class="isle" src="isle_arcane_sanctum.webp" width="696" height="598" loading="lazy" alt=""><img class="who" src="arcane_golem.webp" width="373" height="457" loading="lazy" alt="Arcane Golem"></div>
+    <figcaption><h3>Arcane Golem</h3><p>Guards the Arcane Sanctum, a temple under a crystal dome.</p></figcaption>
+  </figure>
+  <figure class="b2">
+    <div class="pair"><img class="isle" src="isle_cinderhold.webp" width="791" height="519" loading="lazy" alt=""><img class="who" src="pyre_lord_kaelen.webp" width="254" height="435" loading="lazy" alt="Pyre Lord Kaelen"></div>
+    <figcaption><h3>Pyre Lord Kaelen</h3><p>Holds the Cinderhold, a fortress out in the hot, dry lands.</p></figcaption>
+  </figure>
+  <figure class="b3">
+    <div class="pair"><img class="isle" src="isle_grand_academy.webp" width="753" height="569" loading="lazy" alt=""><img class="who" src="headmaster_orrin.webp" width="197" height="448" loading="lazy" alt="Headmaster Orrin"></div>
+    <figcaption><h3>Headmaster Orrin</h3><p>Runs Collegium Arcana. School is still in session.</p></figcaption>
+  </figure>
+  <figure class="b4">
+    <div class="pair"><img class="isle" src="isle_tempest_spire.webp" width="518" height="640" loading="lazy" alt=""><img class="who" src="thunder_colossus.webp" width="390" height="445" loading="lazy" alt="Old Thunderjaw"></div>
+    <figcaption><h3>Old Thunderjaw</h3><p>Stormcrown Keep, a castle with copper roofs up in the mountains.</p></figcaption>
+  </figure>
+  <figure class="b5">
+    <div class="pair"><img class="isle" src="isle_overgrown_conservatory.webp" width="805" height="517" loading="lazy" alt=""><img class="who" src="the_rootmother.webp" width="313" height="474" loading="lazy" alt="The Rootmother"></div>
+    <figcaption><h3>The Rootmother</h3><p>The Glasswild, a greenhouse that has gone completely wild.</p></figcaption>
+  </figure>
+  <figure class="b6">
+    <div class="pair"><img class="isle" src="isle_frostward_citadel.webp" width="688" height="589" loading="lazy" alt=""><img class="who" src="frost_queen_ysolde.webp" width="223" height="431" loading="lazy" alt="Frost Queen Ysolde"></div>
+    <figcaption><h3>Frost Queen Ysolde</h3><p>The Frostward Citadel, with ice spires all around it.</p></figcaption>
+  </figure>
+  <figure class="b7">
+    <div class="pair"><img class="isle" src="isle_bonevault.webp" width="832" height="448" loading="lazy" alt=""><img class="who" src="bone_matriarch.webp" width="229" height="440" loading="lazy" alt="The Bone Matriarch"></div>
+    <figcaption><h3>The Bone Matriarch</h3><p>The Bonevault, deep underground. It's cut open here so you can see inside.</p></figcaption>
+  </figure>
+  </div>
+</div></section>
+
+<section class="city"><div class="w">
+  <img class="street" src="city_street.jpg" width="960" height="672" loading="lazy" alt="A street in the Kindled City leading to a tall lit tower">
+  <div><img class="flame" src="the_first_flame.webp" width="305" height="303" loading="lazy" alt="The First Flame">
+  <h3>The First Flame</h3><p>Lives in the Kindled City, which is a whole city in the Nether.</p></div>
+</div></section>
+
+<section class="sky vael"><div class="w">
+  <img class="tower" src="isle_vael_spire.webp" width="190" height="529" loading="lazy" alt="Vael's Spire">
+  <img class="who" src="hollow_archon.webp" width="221" height="453" loading="lazy" alt="Archon Vael">
+  <div><h2>Archon Vael</h2><p>The last fight, at the top of Vael's Spire. Every world has exactly one.</p></div>
+</div></section>
+
+<section class="sky ruins"><div class="w">
+  <h2>And a lot of ruins</h2>
+  <p class="lead">They generate with the world and fit the land they're in, from roadside camps to walled keeps. Most have several versions, and plenty have half fallen down.</p>
+  <div class="drift">
+  <figure class="r1"><img src="isle_ziggurat_jungle.webp" width="948" height="506" loading="lazy" alt=""><figcaption><b>Great Temple</b> in jungles</figcaption></figure>
+  <figure class="r2"><img src="isle_stormwatch_lighthouse.webp" width="869" height="603" loading="lazy" alt=""><figcaption><b>Stormwatch Lighthouse</b> on beaches</figcaption></figure>
+  <figure class="r3"><img src="isle_pagoda_cherry.webp" width="927" height="542" loading="lazy" alt=""><figcaption><b>Blossom Pagoda</b> in cherry groves</figcaption></figure>
+  <figure class="r4"><img src="isle_wayward_spire.webp" width="553" height="638" loading="lazy" alt=""><figcaption><b>Wayward Spire</b> in forests and plains</figcaption></figure>
+  <figure class="r5"><img src="isle_shroomstead_mushroom.webp" width="919" height="476" loading="lazy" alt=""><figcaption><b>Capstead</b> in mushroom fields</figcaption></figure>
+  <figure class="r6"><img src="isle_longship_snowy.webp" width="948" height="462" loading="lazy" alt=""><figcaption><b>Icebound Ship</b> in snowy lands</figcaption></figure>
+  <figure class="r7"><img src="isle_stavechurch_taiga.webp" width="948" height="554" loading="lazy" alt=""><figcaption><b>Stave Church</b> in the taiga</figcaption></figure>
+  <figure class="r8"><img src="isle_cathedral_dark.webp" width="948" height="464" loading="lazy" alt=""><figcaption><b>Drowned Cathedral</b> in dark forests</figcaption></figure>
+  <figure class="r9"><img src="isle_pueblo_mesa.webp" width="948" height="543" loading="lazy" alt=""><figcaption><b>Stair Town</b> in the badlands</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="facts"><div class="w">
+  <h2>The practical stuff</h2>
+  <dl>
+    <dt>What it is</dt><dd>A Bedrock add-on, with one behaviour pack and one resource pack. It works in a new, normal survival world with no experiments turned on.</dd>
+    <dt>Version</dt><dd>Minecraft 1.26.60 or newer</dd>
+    <dt>Players</dt><dd>On your own or with friends</dd>
+    <dt>What else is in it</dt><dd>Magic armour, four gems to set into tools and armour, potions to brew, small companions, and music for the ruins and bosses</dd>
+    <dt>Where it's at</dt><dd>Still in development and being playtested on Windows. Not tested on phones or consoles yet.</dd>
+    <dt>Made by</dt><dd>farsight321</dd>
+  </dl>
+</div></section>
+
+<footer><div class="w">Spells &amp; Ruins is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft.</div></footer>
+
+<script>
+// Clips play while they are on screen. If the visitor prefers less motion they get play buttons instead.
+const clips=document.querySelectorAll("video");
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)clips.forEach(v=>v.controls=true);
+else{const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.4});clips.forEach(v=>io.observe(v))}
+</script>
+</body>
+</html>
