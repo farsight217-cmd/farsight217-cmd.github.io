@@ -24,12 +24,16 @@ section{padding:clamp(56px,8vw,112px) var(--side)}
 .w{max-width:1240px;margin:auto}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
 
-header{position:relative;height:min(92vh,780px);background:url(hero.jpg) 50% 100%/cover}
-header .w{padding:clamp(28px,11vh,110px) 0 0}
-header>div{padding:0 var(--side)}
-h1{font-size:clamp(84px,13vw,176px);line-height:.76}
+/* First screen: always exactly the window. The tower sits between 15% and 92% of the picture's height, so 66% keeps all of it in view. */
+header{height:100vh;height:100svh;overflow:hidden;background:#83a8e6 url(hero.jpg) 10% 66%/cover no-repeat;padding:clamp(20px,13vh,150px) max(5vw,20px) 0}
+h1{font-size:min(11.5vw,25vh,230px);line-height:.76}
 h1 span{display:block}
-header p{font-size:21px;line-height:1.4;max-width:25ch;margin-top:26px;font-weight:600}
+header p{font-size:clamp(16px,2.9vh,36px);line-height:1.4;max-width:25ch;margin-top:1.2em;font-weight:600}
+@media(min-aspect-ratio:8/3){header{background-size:100% 131%}}
+@media(max-aspect-ratio:6/5){
+  header{padding-top:28px;background-image:linear-gradient(#83a8e6 175px,#83a8e600 245px),url(hero.jpg);background-position:0 0,48.5% 100%;background-size:100% 100%,auto calc(100vh - 175px);background-size:100% 100%,auto calc(100svh - 175px)}
+  h1{font-size:clamp(76px,21.5vw,150px)}header p{font-size:18px;max-width:none;margin-top:16px}
+}
 
 .film{padding-bottom:0}
 .intro .w{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:32px 7vw;align-items:end}
@@ -99,9 +103,6 @@ dt{font-weight:700}
 dd{margin:0 0 20px;max-width:62ch}
 footer{padding:0 var(--side) 48px;font-size:15px}
 @media(max-width:800px){
-  header{height:auto;background:#85A9E6}
-  header::after{content:"";display:block;height:420px;margin-top:-34px;background:url(hero.jpg) 69% 0/cover}
-  header .w{padding-top:32px}header p{margin-top:18px;font-size:19px;max-width:none;padding-bottom:52px}
   .intro .w,.bar,.play .w,.facts .w,.city .w{grid-template-columns:minmax(0,1fr)}
   .intro img{aspect-ratio:4/3}.how{position:static}
   .clips,.bosses{gap:44px 0}.clips figure,.bosses figure{grid-column:1/-1;margin-top:0}
@@ -116,10 +117,10 @@ footer{padding:0 var(--side) 48px;font-size:15px}
 </style>
 </head>
 <body>
-<header><div><div class="w">
+<header>
   <h1><span>Spells</span><span>&amp; Ruins</span></h1>
   <p>A magic add-on for Minecraft Bedrock, by farsight321</p>
-</div></div></header>
+</header>
 
 <section class="film"><div class="w">
   <video id="trailer" src="trailer.mp4" poster="trailer.jpg" width="1920" height="1080" controls playsinline preload="none" aria-label="Spells &amp; Ruins video, 47 seconds, with music"></video>
@@ -128,7 +129,7 @@ footer{padding:0 var(--side) 48px;font-size:15px}
 <section class="intro"><div class="w">
   <div>
     <p>Mages used to run this world. Then a plague killed them off, about 200 years ago. Their buildings are still standing in an ordinary survival world, and whatever is left of the people still guards them.</p>
-    <p>There are 30 spells to learn, over 100 kinds of building to find, more than 80 new creatures and nine bosses. Nobody gives you quests. You pick a direction and see what you run into.</p>
+    <p>There are 30 spells to learn, over 100 kinds of buildings to find, more than 80 new creatures and nine bosses. Nobody gives you quests. You pick a direction and see what you run into.</p>
   </div>
   <figure><img src="shot_robes_staff.jpg" width="1120" height="630" alt="A player in white and gold mage robes holding a golden staff"><figcaption>Mage robes and a staff, in the game</figcaption></figure>
 </div></section>
