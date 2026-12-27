@@ -36,6 +36,8 @@ header p{font-size:clamp(16px,2.9vh,36px);line-height:1.4;max-width:25ch;margin-
 }
 
 .film{padding-bottom:0}
+.film video{margin-top:28px}
+.lead{font-size:20px;max-width:46ch;margin-top:14px}
 .intro .w{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:32px 7vw;align-items:end}
 .intro p{font-size:clamp(23px,2.5vw,32px);line-height:1.36;text-wrap:pretty}
 .intro p+p{margin-top:.8em}
@@ -50,8 +52,19 @@ figcaption{font-size:16px;line-height:1.45;margin-top:10px}
 .c4{grid-column:1/6}.c5{grid-column:6/-1}
 .c1 h3{font-size:clamp(40px,5vw,64px)}
 .list{margin-top:clamp(64px,8vw,110px)}
+.list h3{font-size:clamp(40px,5vw,64px)}
+.list .hint{font:18px/1.5 var(--text);color:var(--pale-soft);padding:8px 0 22px}
 .list p{font:400 clamp(25px,2.7vw,35px)/1.12 var(--big);padding:13px 0;text-wrap:pretty}
 .list b{font-weight:400;margin-right:.35em}
+.sp{position:relative;display:inline-block}
+.sp button{all:unset;cursor:help;text-decoration:underline dotted 2px;text-decoration-color:#8d7fb5;text-underline-offset:.22em}
+.sp button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.sp:hover button,.sp.on button,.sp button:focus-visible{text-decoration-style:solid;text-decoration-color:currentColor}
+.fire .sp:hover,.fire .sp.on{color:var(--fire)}.frost .sp:hover,.frost .sp.on{color:var(--frost)}.storm .sp:hover,.storm .sp.on{color:var(--storm)}.life .sp:hover,.life .sp.on{color:var(--life)}.arcane .sp:hover,.arcane .sp.on{color:var(--arcane)}
+.bar .sp{color:var(--pale)}
+.tip{position:absolute;z-index:5;left:var(--shift,0px);top:calc(100% + 8px);width:max-content;max-width:min(330px,calc(100vw - 40px));padding:12px 15px;background:var(--pale);color:var(--ink);font:400 17px/1.45 var(--text);text-wrap:pretty;visibility:hidden;pointer-events:none}
+.sp:hover .tip,.sp.on .tip,.sp:focus-within .tip{visibility:visible}
+.sp.off .tip{visibility:hidden}
 .fire b{color:var(--fire)}.frost b{color:var(--frost)}.storm b{color:var(--storm)}.life b{color:var(--life)}.arcane b{color:var(--arcane)}
 .bar{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px 5vw;align-items:center;margin-top:clamp(56px,7vw,96px)}
 .bar p+p,.bar h3+p{margin-top:12px}.bar p{color:var(--pale-soft)}
@@ -64,17 +77,16 @@ figcaption{font-size:16px;line-height:1.45;margin-top:10px}
 
 .sky{background:var(--sky)}
 .sky h2{max-width:18ch}
-.sky .lead{font-size:20px;max-width:46ch;margin-top:16px}
-.bosses{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:64px 0;margin-top:24px;align-items:end}
+.bosses{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:64px 28px;margin-top:48px;align-items:end}
 .pair{position:relative}
 .pair .who{position:absolute;bottom:-4%;width:auto;height:62%;right:2%}
 .bosses figcaption{margin-top:22px}
 .bosses figcaption p{font-size:17px;max-width:36ch}
-.b1{grid-column:7/-1;margin-top:-150px}.b2{grid-column:1/7}.b3{grid-column:7/-1}
-.b4{grid-column:2/6}.b5{grid-column:7/-1}.b6{grid-column:1/7}.b7{grid-column:7/-1}
-.b2 .who,.b4 .who,.b6 .who{right:auto;left:0}
-.b3 .who{height:70%}.b7 .who{height:88%;bottom:-14%}.b4 .who{left:-22%;height:56%}
-.bosses .b2 figcaption,.bosses .b6 figcaption{padding-left:8%}
+.b1,.b2,.b3{grid-column:span 4}.b4,.b5,.b6,.b7{grid-column:span 6}
+.b2 .pair{width:74%;margin-left:20%}
+.b2 .who{right:auto;left:-24%;height:54%}
+.b4 .who,.b6 .who{right:auto;left:0}
+.b5 .who{height:70%}.b7 .who{height:88%;bottom:-14%}
 
 .city{padding:0;background:#1c0608;color:var(--pale);position:relative}
 .city .w{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:end;max-width:1400px}
@@ -83,9 +95,11 @@ figcaption{font-size:16px;line-height:1.45;margin-top:10px}
 .city .flame{width:min(100%,400px)}
 .city h3{font-size:clamp(40px,5vw,64px);margin:20px 0 6px 14%}.city p{margin-left:14%;max-width:32ch}
 
-.vael .w{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,5fr);align-items:end;gap:0 3vw}
-.vael .tower{max-width:300px;justify-self:end}
-.vael .who{width:auto;height:380px;margin-left:-40px}
+.vael .w{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:end;gap:0}
+.vael .tower{width:210px}
+.vael .who{width:auto;height:380px;margin-left:-24px}
+.vael .w>div{align-self:center;margin-left:7vw}
+.vael h2{font-size:clamp(56px,8.4vw,128px)}
 .vael h2{margin-bottom:14px}.vael p{font-size:20px;max-width:34ch}
 
 .ruins{padding-top:0}
@@ -106,10 +120,8 @@ footer{padding:0 var(--side) 48px;font-size:15px}
   .intro .w,.bar,.play .w,.facts .w,.city .w{grid-template-columns:minmax(0,1fr)}
   .intro img{aspect-ratio:4/3}.how{position:static}
   .clips,.bosses{gap:44px 0}.clips figure,.bosses figure{grid-column:1/-1;margin-top:0}
-  .bosses .b4{grid-column:3/12}.bosses .b2 figcaption,.bosses .b6 figcaption{padding-left:0}
-  .bosses .b4 figcaption{margin-left:-22%}.sky .bosses{margin-top:48px}
   .city div div{margin:-110px 0 0;padding:0 var(--side) 44px}.city .flame{width:250px}.city h3,.city p{margin-left:0}
-  .vael .w{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}.vael .w>div{grid-column:1/-1;margin-top:28px}.vael .who{height:240px;margin-left:-20px}
+  .vael .w{grid-template-columns:auto 1fr}.vael .w>div{grid-column:1/-1;margin:28px 0 0}.vael .tower{width:150px}.vael .who{height:270px;margin-left:-18px}
   .drift{gap:36px 16px}.drift figure{margin-top:0}
   .r1,.r6,.r9{grid-column:1/-1}.r2,.r4,.r7{grid-column:1/7}.r3,.r5,.r8{grid-column:7/-1}
   .r2,.r3{align-self:end}
@@ -123,13 +135,15 @@ footer{padding:0 var(--side) 48px;font-size:15px}
 </header>
 
 <section class="film"><div class="w">
+  <h2>See it in the game</h2>
+  <p class="lead">Five of the spells and four of the ruins, in 47 seconds.</p>
   <video id="trailer" src="trailer.mp4" poster="trailer.jpg" width="1920" height="1080" controls playsinline preload="none" aria-label="Spells &amp; Ruins video, 47 seconds, with music"></video>
 </div></section>
 
 <section class="intro"><div class="w">
   <div>
-    <p>Mages used to run this world. Then a plague killed them off, about 200 years ago. Their buildings are still standing in an ordinary survival world, and whatever is left of the people still guards them.</p>
-    <p>There are 30 spells to learn, over 100 kinds of buildings to find, more than 80 new creatures and nine bosses. Nobody gives you quests. You pick a direction and see what you run into.</p>
+    <p>Mages used to run this world. But then, 200 years ago, a plague killed them off. All that remains now are the ruins of their civilization, left for the player to rediscover.</p>
+    <p>There are 30 spells to learn, over 100 kinds of buildings to find, and more than 80 new creatures and 9 bosses to fight. It all starts with one book in a small cottage.</p>
   </div>
   <figure><img src="shot_robes_staff.jpg" width="1120" height="630" alt="A player in white and gold mage robes holding a golden staff"><figcaption>Mage robes and a staff, in the game</figcaption></figure>
 </div></section>
@@ -159,17 +173,19 @@ footer{padding:0 var(--side) 48px;font-size:15px}
   </figure>
   </div>
   <div class="list">
-    <p class="fire"><b>Fire</b> Fireball, Ember Dash, Flame Wall, Inferno Ring, Phoenix Burst, Skyfall</p>
-    <p class="frost"><b>Frost</b> Ice Spike Line, Frost Nova, Frozen Prison, Glacier Wall, Hail Barrage, The Long Winter</p>
-    <p class="storm"><b>Storm</b> Wind Gust, Storm Dash, The Howling Gyre, Static Field, Chain Lightning, Lightning Strike</p>
-    <p class="life"><b>Life</b> Healing Light, Spirit Wolves, Thorn Snare, Oakheart Strength, Regrowth, Grove Spirits</p>
-    <p class="arcane"><b>Arcane</b> Arcane Missiles, Arcane Shield, Arcane Orb, Void Fangs, Mana Drain, Collapsing Star</p>
+    <h3>All 30 spells</h3>
+    <p class="hint">Hover over a name, or tap it, to see what it does.</p>
+    <p class="fire"><b>Fire</b> <span class="sp"><button type="button" aria-describedby="t1">Fireball</button><span class="tip" role="tooltip" id="t1">Throws a ball of fire that explodes. It can break blocks.</span></span>, <span class="sp"><button type="button" aria-describedby="t2">Ember Dash</button><span class="tip" role="tooltip" id="t2">Dash forward. Nothing can hurt you on the way, and the trail burns enemies for 3 seconds.</span></span>, <span class="sp"><button type="button" aria-describedby="t3">Flame Wall</button><span class="tip" role="tooltip" id="t3">Puts up a wall of fire for 6 seconds. It burns whatever tries to cross and pushes it back.</span></span>, <span class="sp"><button type="button" aria-describedby="t4">Inferno Ring</button><span class="tip" role="tooltip" id="t4">A ring of fire follows you for 10 seconds and burns anything close. Your melee hits do extra fire damage.</span></span>, <span class="sp"><button type="button" aria-describedby="t5">Phoenix Burst</button><span class="tip" role="tooltip" id="t5">Erupt in flame: it burns the enemies around you and throws them back. It heals you too.</span></span>, <span class="sp"><button type="button" aria-describedby="t6">Skyfall</button><span class="tip" role="tooltip" id="t6">Fire's ultimate. 12 meteors land on the spot you're looking at. They can break blocks.</span></span></p>
+    <p class="frost"><b>Frost</b> <span class="sp"><button type="button" aria-describedby="t7">Ice Spike Line</button><span class="tip" role="tooltip" id="t7">Ice spikes come up out of the ground in a long line and throw enemies in the air.</span></span>, <span class="sp"><button type="button" aria-describedby="t8">Frost Nova</button><span class="tip" role="tooltip" id="t8">A blast of cold that hurts everything around you, slows it down and makes its attacks weaker.</span></span>, <span class="sp"><button type="button" aria-describedby="t9">Frozen Prison</button><span class="tip" role="tooltip" id="t9">Freezes the creature you're looking at for 5 seconds and hurts it the whole time. It can't hold powerful mobs.</span></span>, <span class="sp"><button type="button" aria-describedby="t10">Glacier Wall</button><span class="tip" role="tooltip" id="t10">Puts up a wall of clear ice for 10 seconds. It stops enemies and their shots, and you can see through it.</span></span>, <span class="sp"><button type="button" aria-describedby="t11">Hail Barrage</button><span class="tip" role="tooltip" id="t11">Hail hammers the spot you're looking at for 3 seconds. Best against a group.</span></span>, <span class="sp"><button type="button" aria-describedby="t12">The Long Winter</button><span class="tip" role="tooltip" id="t12">Frost's ultimate. A blizzard follows you for 12 seconds. It hurts and slows every enemy within 13 blocks, and it can freeze them.</span></span></p>
+    <p class="storm"><b>Storm</b> <span class="sp"><button type="button" aria-describedby="t13">Wind Gust</button><span class="tip" role="tooltip" id="t13">A blast of wind that hurts enemies and throws them a long way back.</span></span>, <span class="sp"><button type="button" aria-describedby="t14">Storm Dash</button><span class="tip" role="tooltip" id="t14">Zap forward as a flash of lightning and give enemies on the way a small shock. You can cast it again straight away.</span></span>, <span class="sp"><button type="button" aria-describedby="t15">The Howling Gyre</button><span class="tip" role="tooltip" id="t15">A whirlwind drags enemies together and holds them for 5 seconds. It hardly hurts them.</span></span>, <span class="sp"><button type="button" aria-describedby="t16">Static Field</button><span class="tip" role="tooltip" id="t16">Drops a patch of lightning where you're looking. For 8 seconds it zaps up to 5 enemies inside it.</span></span>, <span class="sp"><button type="button" aria-describedby="t17">Chain Lightning</button><span class="tip" role="tooltip" id="t17">Jumps between up to 5 enemies, a little weaker each time.</span></span>, <span class="sp"><button type="button" aria-describedby="t18">Lightning Strike</button><span class="tip" role="tooltip" id="t18">Storm's ultimate. One enormous bolt for one enemy, the hardest hit there is. It can break blocks.</span></span></p>
+    <p class="life"><b>Life</b> <span class="sp"><button type="button" aria-describedby="t19">Healing Light</button><span class="tip" role="tooltip" id="t19">A beam of sunlight lands on you. It heals you, your friends and your pets, and burns the enemies around you.</span></span>, <span class="sp"><button type="button" aria-describedby="t20">Spirit Wolves</button><span class="tip" role="tooltip" id="t20">Calls 2 golden wolves that fight for you. You can have up to 4.</span></span>, <span class="sp"><button type="button" aria-describedby="t21">Thorn Snare</button><span class="tip" role="tooltip" id="t21">Thorny roots hurt the enemies in front of you, hold them still for 5 seconds and make their attacks weaker.</span></span>, <span class="sp"><button type="button" aria-describedby="t22">Oakheart Strength</button><span class="tip" role="tooltip" id="t22">Gives you Strength for 30 seconds. You hit harder with any weapon, or your fists.</span></span>, <span class="sp"><button type="button" aria-describedby="t23">Regrowth</button><span class="tip" role="tooltip" id="t23">Strong healing and 2 extra hearts for 12 seconds, for you and nearby players.</span></span>, <span class="sp"><button type="button" aria-describedby="t24">Grove Spirits</button><span class="tip" role="tooltip" id="t24">Life's ultimate. 5 forest spirits hunt your enemies for 20 seconds. They can fly through walls.</span></span></p>
+    <p class="arcane"><b>Arcane</b> <span class="sp"><button type="button" aria-describedby="t25">Arcane Missiles</button><span class="tip" role="tooltip" id="t25">5 bolts that hunt the enemy you're looking at, or the nearest ones.</span></span>, <span class="sp"><button type="button" aria-describedby="t26">Arcane Shield</button><span class="tip" role="tooltip" id="t26">A bubble for 8 seconds. It blocks arrows and up to 3 spell hits, and pushes back enemies that get close.</span></span>, <span class="sp"><button type="button" aria-describedby="t27">Arcane Orb</button><span class="tip" role="tooltip" id="t27">A slow, glowing orb goes straight through enemies, hurts each one, then bursts. It can break blocks.</span></span>, <span class="sp"><button type="button" aria-describedby="t28">Void Fangs</button><span class="tip" role="tooltip" id="t28">A ring of fangs comes up around the spot you're looking at, then snaps shut on everything inside.</span></span>, <span class="sp"><button type="button" aria-describedby="t29">Mana Drain</button><span class="tip" role="tooltip" id="t29">Drains the health of every enemy near you and turns it into mana, up to 90.</span></span>, <span class="sp"><button type="button" aria-describedby="t30">Collapsing Star</button><span class="tip" role="tooltip" id="t30">Arcane's ultimate. A dark star pulls enemies in, then collapses and throws them away. It can break blocks.</span></span></p>
   </div>
   <div class="bar">
     <img src="shot_spell_hotbar.jpg" width="1280" height="720" loading="lazy" alt="The hotbar filled with spells, with Ice Spike Line picked">
     <div><h3>Casting and fusions</h3>
     <p>Your hotbar turns into your spells. Pick one and cast it.</p>
-    <p>Cast from two schools back to back and you can set off a fusion on top. There are eight: Sunspear, Steam Cloud, Shatter, Rejuvenating Rain, Lightning Step, Cauterize, Winter's Embrace and Starfall.</p></div>
+    <p>Cast from two schools back to back and you can set off a fusion on top. There are eight: <span class="sp"><button type="button" aria-describedby="t31">Sunspear</button><span class="tip" role="tooltip" id="t31">Fire and Storm. A piercing beam of plasma.</span></span>, <span class="sp"><button type="button" aria-describedby="t32">Steam Cloud</button><span class="tip" role="tooltip" id="t32">Fire and Frost. Boiling steam burns everything nearby and slows it down.</span></span>, <span class="sp"><button type="button" aria-describedby="t33">Shatter</button><span class="tip" role="tooltip" id="t33">Frost and Arcane. Slowed or frozen enemies near you shatter, and that hurts.</span></span>, <span class="sp"><button type="button" aria-describedby="t34">Rejuvenating Rain</button><span class="tip" role="tooltip" id="t34">Life and Storm. It rains on you and your friends, and the rain heals.</span></span>, <span class="sp"><button type="button" aria-describedby="t35">Lightning Step</button><span class="tip" role="tooltip" id="t35">Arcane and Storm. Lightning strikes the enemy you're aiming at.</span></span>, <span class="sp"><button type="button" aria-describedby="t36">Cauterize</button><span class="tip" role="tooltip" id="t36">Fire and Life. Fire that heals your friends and burns your enemies.</span></span>, <span class="sp"><button type="button" aria-describedby="t37">Winter's Embrace</button><span class="tip" role="tooltip" id="t37">Frost and Life. Frost shields your friends and freezes your enemies solid.</span></span> and <span class="sp"><button type="button" aria-describedby="t38">Starfall</button><span class="tip" role="tooltip" id="t38">Fire and Arcane. Shooting stars land around the spot you're looking at. Best against a group.</span></span>.</p></div>
   </div>
 </div></section>
 
@@ -198,24 +214,24 @@ footer{padding:0 var(--side) 48px;font-size:15px}
     <figcaption><h3>Arcane Golem</h3><p>Guards the Arcane Sanctum, a temple under a crystal dome.</p></figcaption>
   </figure>
   <figure class="b2">
-    <div class="pair"><img class="isle" src="isle_cinderhold.webp" width="791" height="519" loading="lazy" alt=""><img class="who" src="pyre_lord_kaelen.webp" width="254" height="435" loading="lazy" alt="Pyre Lord Kaelen"></div>
-    <figcaption><h3>Pyre Lord Kaelen</h3><p>Holds the Cinderhold, a fortress out in the hot, dry lands.</p></figcaption>
-  </figure>
-  <figure class="b3">
-    <div class="pair"><img class="isle" src="isle_grand_academy.webp" width="753" height="569" loading="lazy" alt=""><img class="who" src="headmaster_orrin.webp" width="197" height="448" loading="lazy" alt="Headmaster Orrin"></div>
-    <figcaption><h3>Headmaster Orrin</h3><p>Runs Collegium Arcana. School is still in session.</p></figcaption>
-  </figure>
-  <figure class="b4">
     <div class="pair"><img class="isle" src="isle_tempest_spire.webp" width="518" height="640" loading="lazy" alt=""><img class="who" src="thunder_colossus.webp" width="390" height="445" loading="lazy" alt="Old Thunderjaw"></div>
     <figcaption><h3>Old Thunderjaw</h3><p>Stormcrown Keep, a castle with copper roofs up in the mountains.</p></figcaption>
   </figure>
-  <figure class="b5">
-    <div class="pair"><img class="isle" src="isle_overgrown_conservatory.webp" width="805" height="517" loading="lazy" alt=""><img class="who" src="the_rootmother.webp" width="313" height="474" loading="lazy" alt="The Rootmother"></div>
-    <figcaption><h3>The Rootmother</h3><p>The Glasswild, a greenhouse that has gone completely wild.</p></figcaption>
-  </figure>
-  <figure class="b6">
+  <figure class="b3">
     <div class="pair"><img class="isle" src="isle_frostward_citadel.webp" width="688" height="589" loading="lazy" alt=""><img class="who" src="frost_queen_ysolde.webp" width="223" height="431" loading="lazy" alt="Frost Queen Ysolde"></div>
     <figcaption><h3>Frost Queen Ysolde</h3><p>The Frostward Citadel, with ice spires all around it.</p></figcaption>
+  </figure>
+  <figure class="b4">
+    <div class="pair"><img class="isle" src="isle_cinderhold.webp" width="791" height="519" loading="lazy" alt=""><img class="who" src="pyre_lord_kaelen.webp" width="254" height="435" loading="lazy" alt="Pyre Lord Kaelen"></div>
+    <figcaption><h3>Pyre Lord Kaelen</h3><p>Holds the Cinderhold, a fortress out in the hot, dry lands.</p></figcaption>
+  </figure>
+  <figure class="b5">
+    <div class="pair"><img class="isle" src="isle_grand_academy.webp" width="753" height="569" loading="lazy" alt=""><img class="who" src="headmaster_orrin.webp" width="197" height="448" loading="lazy" alt="Headmaster Orrin"></div>
+    <figcaption><h3>Headmaster Orrin</h3><p>Runs Collegium Arcana. School is still in session.</p></figcaption>
+  </figure>
+  <figure class="b6">
+    <div class="pair"><img class="isle" src="isle_overgrown_conservatory.webp" width="805" height="517" loading="lazy" alt=""><img class="who" src="the_rootmother.webp" width="313" height="474" loading="lazy" alt="The Rootmother"></div>
+    <figcaption><h3>The Rootmother</h3><p>The Glasswild, a greenhouse that has gone completely wild.</p></figcaption>
   </figure>
   <figure class="b7">
     <div class="pair"><img class="isle" src="isle_bonevault.webp" width="832" height="448" loading="lazy" alt=""><img class="who" src="bone_matriarch.webp" width="229" height="440" loading="lazy" alt="The Bone Matriarch"></div>
@@ -271,6 +287,14 @@ footer{padding:0 var(--side) 48px;font-size:15px}
 const clips=document.querySelectorAll(".clips video");
 if(matchMedia("(prefers-reduced-motion: reduce)").matches)clips.forEach(v=>v.controls=true);
 else{const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.4});clips.forEach(v=>io.observe(v))}
+
+// Spell names: hover, tap or tab to one for its description. This keeps the box inside the window and lets Escape or a tap elsewhere close it.
+const names=[...document.querySelectorAll(".sp")];
+const place=s=>{s.classList.remove("off");const t=s.lastElementChild,x=s.getBoundingClientRect().left,over=x+t.offsetWidth+20-document.documentElement.clientWidth;s.style.setProperty("--shift",(over>0?-Math.min(over,x-20):0)+"px")};
+names.forEach(s=>{s.addEventListener("pointerenter",()=>place(s));s.addEventListener("focusin",()=>place(s));s.firstElementChild.addEventListener("click",()=>{names.forEach(o=>o!==s&&o.classList.remove("on"));place(s);s.classList.add("on")})});
+document.addEventListener("click",e=>{if(!e.target.closest(".sp"))names.forEach(s=>s.classList.remove("on"))});
+document.addEventListener("pointerover",e=>{const h=e.target.closest(".sp");if(h&&e.pointerType==="mouse")names.forEach(s=>{if(s!==h){s.classList.remove("on");if(s.contains(document.activeElement))document.activeElement.blur()}})});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")names.forEach(s=>{s.classList.remove("on");s.classList.add("off")})});
 </script>
 </body>
 </html>
