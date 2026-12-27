@@ -31,6 +31,7 @@ h1{font-size:clamp(84px,13vw,176px);line-height:.76}
 h1 span{display:block}
 header p{font-size:21px;line-height:1.4;max-width:25ch;margin-top:26px;font-weight:600}
 
+.film{padding-bottom:0}
 .intro .w{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:32px 7vw;align-items:end}
 .intro p{font-size:clamp(23px,2.5vw,32px);line-height:1.36;text-wrap:pretty}
 .intro p+p{margin-top:.8em}
@@ -119,6 +120,10 @@ footer{padding:0 var(--side) 48px;font-size:15px}
   <h1><span>Spells</span><span>&amp; Ruins</span></h1>
   <p>A magic add-on for Minecraft Bedrock, by farsight321</p>
 </div></div></header>
+
+<section class="film"><div class="w">
+  <video id="trailer" src="trailer.mp4" poster="trailer.jpg" width="1920" height="1080" controls playsinline preload="none" aria-label="Spells &amp; Ruins video, 47 seconds, with music"></video>
+</div></section>
 
 <section class="intro"><div class="w">
   <div>
@@ -262,7 +267,7 @@ footer{padding:0 var(--side) 48px;font-size:15px}
 
 <script>
 // Clips play while they are on screen. If the visitor prefers less motion they get play buttons instead.
-const clips=document.querySelectorAll("video");
+const clips=document.querySelectorAll(".clips video");
 if(matchMedia("(prefers-reduced-motion: reduce)").matches)clips.forEach(v=>v.controls=true);
 else{const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.4});clips.forEach(v=>io.observe(v))}
 </script>
